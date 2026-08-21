@@ -1,10 +1,10 @@
-# 教师"工作台 (Teacher Workbench)
+# 教师工作台 (Teacher Workbench)
 
 面向中小学教师的一体化教学与班主任工作台，作为 **DSH 静态 Web 插件** 运行在浏览器中，进程重启后自动恢复。
 
 > **v0.1.0 — 架构升级**：从 Cordis 动态插件转译为 DSH 静态 Web 插件，重启不丢失、无需手动粘贴代码、npm 一键安装。
 
-界面基于暖白底色 + 蓝紫主色（`#4F63D2`）的 Notion Warm Workspace × Editorial Magazine �8格，内置手写 SVG 图表（折线 / 雷达 / 分组柱状 / 环形图），无需任何外部图表库。
+界面基于暖白底色 + 蓝紫主色（`#4F63D2`）的 Notion Warm Workspace × Editorial Magazine 风格，内置手写 SVG 图表（折线 / 雷达 / 分组柱状 / 环形图），无需任何外部图表库。
 
 ---
 
