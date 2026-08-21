@@ -205,6 +205,10 @@
     - id: ui-cordis
       name: '@deepseek-ai/dsh-client-ui-cordis'
 
+    # Teacher workbench overlay: lesson planning, AI-assisted prep, dashboard.
+    - id: tai-teacher-workbench
+      name: '@deepseek-ai/dsh-extension-tai-teacher-workbench'
+
     # Durable workflow lifecycle as an independent Chat node after the
     # existing generic workflow tool row.
     - id: ui-workflow-run
