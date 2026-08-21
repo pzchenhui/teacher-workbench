@@ -1,0 +1,4 @@
+# Teacher workbench plugin layer: registers the Host and Client rows.
+- insert:
+    - id: tai-teacher-workbench
+      name: '@pzchenhui/dsh-extension-tai-teacher-workbench'

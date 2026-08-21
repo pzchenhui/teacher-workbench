@@ -1,7 +1,7 @@
 {
   "name": "@pzchenhui/dsh-extension-tai-teacher-workbench",
   "description": "Teacher workbench: lesson planning, class management, AI-assisted prep, and dashboard overlay",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publishConfig": {
     "access": "public"
   },
@@ -23,9 +23,13 @@
       "default": "./lib/client.js"
     },
     "./src/*": "./src/*",
+    "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json"
   },
   "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "inject": [
         "@deepseek-ai/dsh-client-runtime",
@@ -56,6 +60,7 @@
     "lib/index.js",
     "lib/client.js",
     "lib/client.js.map",
+    "cordis.patch.yml",
     "lib/types/**/*.d.ts"
   ]
 }
