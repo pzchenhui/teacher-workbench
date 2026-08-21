@@ -2,7 +2,7 @@
 
 面向中小学教师的一体化教学与班主任工作台，作为 **DSH 静态 Web 插件** 运行在浏览器中，进程重启后自动恢复。
 
-> **v0.1.0 — 架构升级**：从 Cordis 动态插件转译为 DSH 静态 Web 插件，重启不丢失、无需手动粘贴代码、npm 一键安装。
+> **v0.1.1 — 一键安装**：支持 `dsh plugin add` 一键安装，自动注册 Loader 与 Profile Bundle，无需手动编辑 `cordis.patch.yml` 或 `package.json`。
 
 界面基于暖白底色 + 蓝紫主色（`#4F63D2`）的 Notion Warm Workspace × Editorial Magazine 风格，内置手写 SVG 图表（折线 / 雷达 / 分组柱状 / 环形图），无需任何外部图表库。
 
@@ -37,7 +37,8 @@
 
 ```
 tai-teacher-workbench/
-├── package.json          # dsh.client 声明 + exports["./client"]
+├── package.json          # dsh.client + dsh.bundle.patch 声明 + exports["./client"]
+├── cordis.patch.yml      # Bundle layer patch（Loader 插入条目）
 ├── tsconfig.json         # TypeScript 配置
 ├── tsdown.config.ts      # tsdown 构建配置
 ├── src/
@@ -70,7 +71,21 @@ tai-teacher-workbench/
 
 ## 🚀 安装与使用
 
-### npm 安装
+### 一键安装（推荐）
+
+```bash
+dsh plugin add @pzchenhui/dsh-extension-tai-teacher-workbench
+```
+
+插件声明了 `dsh.bundle.patch`，DSH CLI 会自动：
+1. 在 Profile 目录执行 `pnpm add`
+2. 读取 `cordis.patch.yml` 中的 Loader 插入条目
+3. 将插件添加到 `dsh.profile.bundles` 列表
+4. 下次启动时自动加载 Client bundle
+
+安装后重启 DSH Web 服务，右下角出现「教师工作台」悬浮按钮，点击进入。
+
+### npm 手动安装
 
 ```bash
 npm install @pzchenhui/dsh-extension-tai-teacher-workbench
@@ -120,6 +135,9 @@ pnpm run bundle    # 输出 lib/index.js + lib/client.js
 ```json
 {
   "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "inject": [
         "@deepseek-ai/dsh-client-runtime",
@@ -150,7 +168,7 @@ pnpm run bundle    # 输出 lib/index.js + lib/client.js
 ## 📦 npm
 
 - **包名**：[@pzchenhui/dsh-extension-tai-teacher-workbench](https://www.npmjs.com/package/@pzchenhui/dsh-extension-tai-teacher-workbench)
-- **版本**：0.1.0
+- **版本**：0.1.1
 - **许可**：MIT
 - **大小**：146.3 KB (gzipped)
 
